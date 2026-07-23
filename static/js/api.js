@@ -1,5 +1,6 @@
 const API = {
     async _fetch(url, options = {}) {
+        options.cache = options.cache || 'no-store';
         const res = await fetch(url, options);
         const data = await res.json();
         if (!data.success) throw new Error(data.error || 'An unexpected error occurred.');
@@ -22,7 +23,7 @@ const API = {
 
     getAllBookings: (status = '', hostelId = '') => {
         let url = '/api/bookings?';
-        if (status)   url += `status=${encodeURIComponent(status)}&`;
+        if (status) url += `status=${encodeURIComponent(status)}&`;
         if (hostelId) url += `hostel_id=${encodeURIComponent(hostelId)}`;
         return API._fetch(url).then(d => d.bookings);
     },
@@ -48,4 +49,6 @@ const API = {
         }).then(d => d.room_type),
 
     getStats: () => API._fetch('/api/stats').then(d => d.stats),
+
+    clearBookings: () => API._fetch('/api/bookings/clear', { method: 'DELETE' }),
 };

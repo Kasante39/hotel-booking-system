@@ -25,6 +25,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ── Bootstrap ─────────────────────────────────────────────────────────────
     (async () => {
+        const year = new Date().getFullYear();
+        const month = new Date().getMonth();
+        const acYear = month >= 7 ? `${year}/${year + 1}` : `${year - 1}/${year}`;
+        const badge = $('academic-year-badge');
+        if (badge) badge.innerText = `Academic Year: ${acYear}`;
+
         setupNav();
         setupLookupTabs();
         setupLookupListeners();
@@ -348,6 +354,24 @@ document.addEventListener('DOMContentLoaded', () => {
     function setupAdminListeners() {
         $('admin-status-filter').addEventListener('change', loadAdminDashboard);
         $('admin-hostel-filter').addEventListener('change', loadAdminDashboard);
+
+        $('btn-reset-admin').addEventListener('click', async (e) => {
+            if (!confirm('Are you sure you want to delete ALL bookings and reset the dashboard to zero? This cannot be undone.')) return;
+            const btn = e.target;
+            btn.disabled = true;
+            btn.innerHTML = 'Resetting...';
+            try {
+                await API.clearBookings();
+                await loadAdminDashboard();
+                toast('Database reset to zero.', 'success');
+            } catch (err) {
+                toast(err.message, 'error');
+            } finally {
+                btn.innerHTML = 'Reset Data';
+                btn.disabled = false;
+            }
+        });
+
         $('btn-refresh-admin').addEventListener('click', async (e) => {
             const btn = e.target;
             btn.disabled = true;

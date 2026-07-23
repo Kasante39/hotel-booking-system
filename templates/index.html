@@ -98,7 +98,12 @@
             <!-- STEP 3 – Student Details Form -->
             <div class="step-panel" id="step-panel-3" style="display:none;">
                 <div class="card">
-                    <div class="card-title"> Student Information</div>
+                    <div class="card-title" style="display:flex; justify-content:space-between; align-items:center;">
+                        <span> Student Information</span>
+                        <span id="academic-year-badge"
+                            style="font-size: 0.8rem; background: var(--gray); padding: 4px 10px; border-radius: 20px; font-weight: 500; color: var(--text-2);">Academic
+                            Year: ...</span>
+                    </div>
                     <div class="form-grid">
                         <div class="form-group">
                             <label class="form-label" for="f-name">Full Name <span class="req">*</span></label>
@@ -212,6 +217,7 @@
                         <option value="completed">Completed</option>
                         <option value="cancelled">Cancelled</option>
                     </select>
+                    <button id="btn-reset-admin" class="btn btn-ghost" style="color: var(--red);">Reset Data</button>
                     <button id="btn-refresh-admin" class="btn btn-ghost"> Refresh</button>
                 </div>
             </div>

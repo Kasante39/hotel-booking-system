@@ -149,6 +149,15 @@ def update_booking(booking_id):
 
 
 # ── Dashboard Stats ────────────────────────────────────────────────────────────
+@app.route('/api/bookings/clear', methods=['DELETE'])
+def clear_all_bookings():
+    try:
+        database.clear_all_bookings()
+        return jsonify({'success': True})
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+
 @app.route('/api/stats', methods=['GET'])
 def get_stats():
     try:

@@ -325,3 +325,10 @@ def get_stats():
         'total_revenue': revenue,
         'hostel_breakdown': [dict(r) for r in hostel_breakdown]
     }
+
+
+def clear_all_bookings():
+    conn = get_db()
+    conn.execute('DELETE FROM bookings')
+    conn.commit()
+    conn.close()
